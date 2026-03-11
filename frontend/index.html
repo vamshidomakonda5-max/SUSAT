@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart USA Travel Planner</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <main class="page-container">
+
+    <!-- HERO / TITLE -->
+    <header class="site-hero">
+      <div class="hero-inner">
+        <h1 class="site-title">✈️ Smart USA Travel Planner</h1>
+        <p class="site-subtitle">
+          Plan your perfect USA trip based on your budget, days, travel style and visa status.
+          Save trips, compare options, generate an itinerary and explore hotels &amp; food.
+        </p>
+      </div>
+    </header>
+  
+    <!-- QUICK ONBOARDING TIPS -->
+    <section class="panel tips-panel">
+      <div class="panel-header">
+        <h2>How to use this planner</h2>
+        <p>Follow these quick steps:</p>
+      </div>
+      <ol class="tips-list">
+        <li>Enter budget, days and style, then click <strong>Find Trips</strong>.</li>
+        <li>Use filters &amp; sort to refine the suggested trips.</li>
+        <li>Click <strong>View Itinerary</strong> to see hotels, food &amp; daily plan.</li>
+        <li>Click inside each day to edit the suggested plan text.</li>
+        <li>Login and click <strong>⭐ Save Trip</strong> to store favourites.</li>
+        <li>Use the <strong>Compare</strong> panel to see up to 3 trips side-by-side.</li>
+        <li>Export or share an itinerary from the buttons at the top.</li>
+      </ol>
+
+    </section>
+
+    <!-- MAIN STACK -->
+    <div class="main-stack">
+
+      <!-- =========================
+           USER ACCOUNT
+           ========================= -->
+      <section id="userAccount" class="panel account-panel">
+        <div class="panel-header-row">
+          <div class="panel-header">
+            <h2>User Account</h2>
+            <p>
+              Login to save trips and post reviews. You can also use the planner without an account.
+            </p>
+          </div>
+          <button id="logoutBtn" class="btn-outline hidden">Logout</button>
+        </div>
+
+        <p id="authStatus" class="auth-status">Not logged in.</p>
+
+        <div id="accountBody" class="account-body">
+          <!-- Register -->
+          <div class="account-column account-card">
+            <h3>New user – Register</h3>
+            <form id="registerForm" class="form-vertical">
+              <div class="field">
+                <label for="registerName">Name</label>
+                <input id="registerName" type="text" placeholder="Your name" />
+              </div>
+              <div class="field">
+                <label for="registerEmail">Email</label>
+                <input id="registerEmail" type="email" placeholder="Your email" />
+              </div>
+              <div class="field">
+                <label for="registerPassword">Password</label>
+                <input id="registerPassword" type="password" placeholder="Choose a password" />
+              </div>
+              <button type="submit" class="btn-primary">Register</button>
+            </form>
+          </div>
+
+          <!-- Login -->
+          <div class="account-column account-card">
+            <h3>Existing user – Login</h3>
+            <form id="loginForm" class="form-vertical">
+              <div class="field">
+                <label for="loginEmail">Email</label>
+                <input id="loginEmail" type="email" placeholder="Your email" />
+              </div>
+              <div class="field">
+                <label for="loginPassword">Password</label>
+                <input id="loginPassword" type="password" placeholder="Your password" />
+              </div>
+              <button type="submit" class="btn-secondary">Login</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================
+           PLAN YOUR TRIP
+           ========================= -->
+      <section id="plannerSection" class="panel">
+        <div class="panel-header">
+          <h2>Plan Your Trip</h2>
+          <p>
+            Enter your details and we’ll suggest USA destinations that fit your budget.
+          </p>
+        </div>
+
+        <form id="tripForm" class="planner-grid">
+          <div class="field">
+            <label for="budgetInput">Total Budget (USD)</label>
+            <input id="budgetInput" type="number" min="500" step="50" placeholder="Example: 2500" />
+          </div>
+
+          <div class="field">
+            <label for="daysInput">Trip Length (Days)</label>
+            <input id="daysInput" type="number" min="1" max="30" placeholder="Example: 7" />
+          </div>
+
+          <div class="field">
+            <label for="styleInput">Travel Style</label>
+            <select id="styleInput">
+              <option value="any">Any</option>
+              <option value="city">City &amp; Nightlife</option>
+              <option value="nature">Nature &amp; National Parks</option>
+              <option value="beach">Relax &amp; Beach</option>
+              <option value="roadtrip">Road trip</option>
+              <option value="family">Family</option>
+              <option value="shopping">Shopping</option>
+              <option value="history">History</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="countryInput">Travel From (Country)</label>
+            <input id="countryInput" type="text" placeholder="Example: India" />
+          </div>
+
+          <div class="field">
+            <label for="seasonInput">Season / Month</label>
+            <select id="seasonInput">
+              <option value="any">Any</option>
+              <option value="winter">Winter (Dec–Feb)</option>
+              <option value="spring">Spring (Mar–May)</option>
+              <option value="summer">Summer (Jun–Aug)</option>
+              <option value="autumn">Autumn (Sep–Nov)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="visaInput">Visa Status</label>
+            <select id="visaInput">
+              <option value="have">Already have USA visa</option>
+              <option value="need">Need to apply for USA visa</option>
+            </select>
+          </div>
+
+          <div class="field field-button">
+            <button type="submit" class="btn-primary wide-btn">Find Trips</button>
+          </div>
+        </form>
+
+        <!-- Visa / travel tips -->
+        <div id="visaTips" class="visa-tips">
+          <h3>Visa &amp; travel tips</h3>
+          <p id="visaTipsText">
+            Select your country and visa status to see quick tips here.
+          </p>
+        </div>
+      </section>
+
+      <!-- =========================
+           SUGGESTED + SAVED
+           ========================= -->
+      <section id="resultsSection" class="panel hidden">
+        <div class="panel-header-row">
+          <div class="panel-header">
+            <h2>Suggested Trips</h2>
+            <p id="resultsHint">We’ll suggest USA trips that match your budget.</p>
+          </div>
+          <button id="backToPlannerBtn" class="btn-outline">Back to planner</button>
+        </div>
+
+        <!-- Filters & sort -->
+        <div class="results-controls">
+          <div class="field">
+            <label for="filterType">
+              Filter by trip
+              <button id="clearFilterBtn" type="button" class="tiny-clear-btn">
+                Clear
+              </button>
+ 
+            </label>
+            <select id="filterType">
+              <option value="all">All types</option>
+              <option value="city">City</option>
+              <option value="nature">Nature</option>
+              <option value="beach">Beach</option>
+              <option value="family">Family</option>
+              <option value="roadtrip">Road trip</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sortSelect">Sort by</label>
+            <select id="sortSelect">
+              <option value="price-asc">Price – Low to High</option>
+              <option value="price-desc">Price – High to Low</option>
+              <option value="name-asc">Name – A to Z</option>
+              <option value="name-desc">Name – Z to A</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Filter / sort status line -->
+        <p id="filterStatus" class="filter-status"></p>
+
+
+
+
+        <!-- loader -->
+        <div id="resultsLoader" class="loader hidden">
+          <div class="spinner"></div>
+          <span>Calculating best options…</span>
+        </div>
+
+        <!-- Suggested trips -->
+        <div id="results" class="results-grid"></div>
+      </section>
+
+      <!-- Compare panel -->
+      <section id="compareSection" class="panel hidden">
+        <div class="panel-header-row">
+          <div class="panel-header">
+            <h2>Compare Trips</h2>
+            <p>Pick up to 3 trips from the list and we’ll show them side-by-side.</p>
+          </div>
+          <button id="clearCompareBtn" class="btn-outline">Clear compare</button>
+        </div>
+        <div id="compareContainer" class="compare-grid"></div>
+      </section>
+
+      <!-- Multi-city builder -->
+      <section id="multiCitySection" class="panel hidden">
+        <div class="panel-header-row">
+          <div class="panel-header">
+            <h2>Multi-City Plan</h2>
+            <p>Combine multiple itineraries into one longer USA trip.</p>
+          </div>
+          <!-- NEW back button -->
+          <button id="backToSavedTripsBtn" class="btn-outline">
+            Back to saved trips
+          </button>
+        </div>
+
+        <div id="multiCityList" class="multi-list"></div>
+        <p id="multiCitySummary" class="multi-summary"></p>
+      </section>
+
+      <!-- =========================
+           ITINERARY
+           ========================= -->
+      <section id="itinerarySection" class="panel hidden">
+        <div class="panel-header-row">
+          <div class="panel-header">
+            <h2 id="itineraryTitle">Trip Itinerary</h2>
+          </div>
+          <div class="itinerary-actions-top">
+            <button id="addToMultiBtn" class="btn-outline">Add to multi-city</button>
+            <button id="shareLinkBtn" class="btn-outline">Share link</button>
+            <button id="exportItineraryBtn" class="btn-outline">Export / Print</button>
+            <button id="closeItineraryBtn" class="btn-outline">Back to trips</button>
+          </div>
+        </div>
+
+        <!-- Summary bar -->
+        <div id="itinerarySummary" class="itinerary-summary"></div>
+
+        <!-- Hotels + food + days + reviews -->
+        <div id="itineraryContent"></div>
+      </section>
+
+      <!-- Saved trips -->
+      <section id="savedSection" class="panel saved-subsection">
+        <h3 class="saved-title">Saved Trips</h3>
+        <p id="savedHint" class="saved-hint">
+          You haven't saved any trips yet. Click "Save Trip" on a suggestion.
+        </p>
+        <div id="savedTrips" class="results-grid"></div>
+      </section>
+
+    </div><!-- /.main-stack -->
+
+    <footer class="site-footer">
+      <div class="footer-center">
+        <p class="footer-copy">© 2026 BeeData . All rights reserved.</p>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
+
+
